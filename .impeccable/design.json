@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T15:45:00Z",
+  "title": "Design System: Alan Felipe — Galeria Noturna",
+  "extensions": {
+    "colorMeta": {
+      "light": { "role": "primary", "displayName": "Gallery Lamp Cyan", "canonical": "#4EC9D1", "tonalRamp": ["#1d5a5e", "#2f8f95", "#4EC9D1", "#6fdbe2", "#a9edf1"] },
+      "reflect": { "role": "secondary", "displayName": "Reflected Purple", "canonical": "#A855F7", "tonalRamp": ["#4b1f78", "#7a35c2", "#A855F7", "#c28bfa", "#dfc2fd"] },
+      "wall": { "role": "neutral", "displayName": "Night Wall", "canonical": "#090916", "tonalRamp": ["#040418", "#090916", "#11112a", "#141432", "#1a1a3e"] },
+      "label": { "role": "neutral", "displayName": "Museum Label", "canonical": "#F4F4F6" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name only." },
+      "room-title": { "displayName": "Room title", "purpose": "One per room (section h2)." },
+      "work-title": { "displayName": "Work title", "purpose": "Project titles on labels." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and UI text." },
+      "label": { "displayName": "Label", "purpose": "Museum label metadata." }
+    },
+    "shadows": [
+      { "name": "label-drop", "value": "0 18px 40px -18px rgba(0,0,0,0.9)", "purpose": "Museum labels and toasts pinned to the wall." },
+      { "name": "frame-drop", "value": "0 40px 80px -40px rgba(0,0,0,0.95)", "purpose": "Framed works and portrait." },
+      { "name": "lamp-glow", "value": "0 10px 30px -12px rgba(78,201,209,0.7)", "purpose": "Primary button, lit by the lamp." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All transitions and entrances." },
+      { "name": "lamp-on", "value": "1.1s flicker then steady", "purpose": "Hero spotlight switching on, once per load." },
+      { "name": "room-lit", "value": "opacity 1.4s ease-out", "purpose": "Cyan wash appearing when a room enters view." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "900px" },
+      { "name": "lg", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action (Baixar CV).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3\"/></svg>Baixar CV</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;background:#4EC9D1;color:#090916;border:1px solid #4EC9D1;border-radius:999px;font:600 0.95rem 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;box-shadow:0 10px 30px -12px rgba(78,201,209,.7);transition:background .25s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#6fdbe2;box-shadow:0 14px 40px -10px rgba(78,201,209,.85)}.ds-btn-primary:focus-visible{outline:2px solid #4EC9D1;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action (Ver a exposição).",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Ver a exposição</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:52px;padding:0 26px;color:#fff;background:transparent;border:1px solid #4EC9D1;border-radius:999px;font:600 0.95rem 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:background .25s}.ds-btn-ghost:hover{background:rgba(78,201,209,.14)}.ds-btn-ghost:focus-visible{outline:2px solid #4EC9D1;outline-offset:3px}"
+    },
+    {
+      "name": "Museum Label",
+      "kind": "custom",
+      "refersTo": "museum-label",
+      "description": "Signature label pinned to works and the sculpture.",
+      "html": "<div class=\"ds-label\"><strong>Obra nº 001</strong><span>Alan Felipe, 2023 até hoje</span><span>React, Next.js, TypeScript</span><em>Técnica mista sobre navegador</em></div>",
+      "css": ".ds-label{display:grid;gap:2px;width:max-content;max-width:260px;padding:14px 16px 15px;background:#F4F4F6;color:#090916;font:0.8125rem/1.45 'Hanken Grotesk',system-ui,sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);transform:rotate(-1.2deg)}.ds-label strong{font:400 1.25rem/1.15 'Bodoni Moda',Didot,serif;margin-bottom:4px}.ds-label em{color:#4a4a5c}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Room links with a lit dot for the active room.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">Alan Felipe</span><a href=\"#\">Sobre</a><a href=\"#\" aria-current=\"location\">Trajetória</a><a href=\"#\">Exposição</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:28px;padding:0 24px;height:72px;background:rgba(9,9,22,.92);border-bottom:1px solid rgba(244,244,246,.12)}.ds-nav-brand{font:400 1.5rem 'Bodoni Moda',Didot,serif;color:#fff;margin-right:auto}.ds-nav a{position:relative;color:#b4b4c2;text-decoration:none;font:500 .9rem 'Hanken Grotesk',system-ui,sans-serif;padding:8px 0}.ds-nav a:hover,.ds-nav a[aria-current]{color:#fff}.ds-nav a[aria-current]::after{content:'';position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#4EC9D1}"
+    },
+    {
+      "name": "Corridor Placard",
+      "kind": "custom",
+      "description": "Career step on the corridor rail; current steps glow.",
+      "html": "<div class=\"ds-placard\"><span class=\"ds-dot\"></span><p class=\"ds-period\">Dez 2025 – hoje <span class=\"ds-now\">Em exibição</span></p><h3>Desenvolvedor Full-Stack e Automação com IA</h3><p class=\"ds-org\">Centrus AI</p></div>",
+      "css": ".ds-placard{position:relative;padding-top:40px;max-width:260px;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#fff}.ds-dot{position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:#4EC9D1;box-shadow:0 0 0 6px rgba(78,201,209,.18),0 6px 22px rgba(78,201,209,.6)}.ds-period{display:flex;gap:10px;align-items:center;font-size:.875rem;color:#8e8ea3;font-variant-numeric:tabular-nums}.ds-now{padding:2px 10px;border-radius:999px;background:#4EC9D1;color:#090916;font-size:.75rem;font-weight:600}.ds-placard h3{margin:14px 0 0;font:400 1.5rem/1.08 'Bodoni Moda',Didot,serif}.ds-org{margin-top:8px;font-weight:600;font-size:.9375rem}"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "description": "Guest book contact row, whole row clickable.",
+      "html": "<a class=\"ds-ledger\" href=\"#\"><span class=\"ds-key\">LinkedIn</span><span class=\"ds-val\">/in/alan-felipe</span><span class=\"ds-arrow\">↗</span></a>",
+      "css": ".ds-ledger{display:grid;grid-template-columns:9rem 1fr 32px;align-items:center;gap:16px;min-height:76px;border-top:1px solid rgba(244,244,246,.24);border-bottom:1px solid rgba(244,244,246,.24);color:#fff;text-decoration:none;font-family:'Hanken Grotesk',system-ui,sans-serif;transition:background .3s}.ds-ledger:hover{background:linear-gradient(90deg,rgba(78,201,209,.07),transparent 80%)}.ds-key{color:#8e8ea3;font-size:.9375rem}.ds-val{font:400 1.5rem 'Bodoni Moda',Didot,serif}.ds-ledger:hover .ds-val,.ds-ledger:hover .ds-arrow{color:#4EC9D1}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Galeria Noturna",
+    "overview": "The portfolio is a solo exhibition after hours: navy walls, one cyan lamp, white museum labels. Every room is lit as the visitor reaches it; projects hang as framed works and the contact is a guest book. Easter eggs (flashlight, command palette, arcade mode, sculpture combo) reward curiosity without crowding the main path.",
+    "keyCharacteristics": ["One cyan light at a time", "Bodoni display with grotesk labels", "Strict 12-column module", "Light as the only motion", "Hard-edged gallery objects, pill-shaped controls"],
+    "rules": [
+      { "name": "One Lamp Rule", "body": "Cyan marks the single most important thing in view.", "section": "colors" },
+      { "name": "Arcade Swap", "body": "In arcade mode every cyan role becomes purple at once.", "section": "colors" },
+      { "name": "No Kicker Rule", "body": "The greeting is part of the h1; no eyebrows anywhere.", "section": "typography" }
+    ],
+    "dos": ["Keep content visible by default", "Respect reduced motion", "Fall back to the static SVG sculpture without WebGL"],
+    "donts": ["No equal icon cards", "No gradient text or glass", "No new accent colors", "Personal interests only as easter eggs"]
+  }
+}

@@ -1,0 +1,206 @@
+@use '../../styles/variables' as *
+
+.hero
+  position: relative
+  display: grid
+  grid-template-columns: repeat(12, 1fr)
+  column-gap: $col-gap
+  align-items: center
+  max-width: $max
+  min-height: 100svh
+  margin: 0 auto
+  padding: 112px $gutter 56px
+
+.hero__copy
+  grid-column: 1 / span 6
+  position: relative
+  z-index: 1
+  pointer-events: none
+  > *
+    pointer-events: auto
+
+.hero__title
+  display: grid
+  gap: 14px
+  font-weight: 400
+
+.hero__hello
+  font-family: $sans
+  font-size: clamp(1rem, 1.5vw, 1.25rem)
+  font-weight: 500
+  letter-spacing: 0.01em
+  color: $light
+
+.hero__name
+  font-family: $serif
+  font-size: clamp(4rem, 9vw, 6rem)
+  line-height: 0.9
+  letter-spacing: -0.025em
+  white-space: nowrap
+
+.hero__caret
+  display: inline-block
+  width: 0.06em
+  height: 0.78em
+  margin-left: 0.08em
+  background: $light
+  vertical-align: -0.04em
+  animation: caret 1.1s steps(1) infinite
+  // solid while typing, blinks once the name is written
+  &.is-typing
+    animation: none
+
+.hero__hello .hero__caret
+  width: 0.09em
+  height: 1em
+  vertical-align: -0.15em
+
+.hero__ghost
+  visibility: hidden
+
+@keyframes caret
+  50%
+    opacity: 0
+
+.hero__role
+  margin-top: 28px
+  max-width: 44ch
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem)
+  color: $ink-muted
+
+.hero__actions
+  display: flex
+  flex-wrap: wrap
+  gap: 14px
+  margin-top: 40px
+
+// The scene is the room itself: full-bleed behind the copy, the piece standing to the right.
+.hero__stage
+  position: absolute
+  top: 0
+  bottom: 0
+  left: calc(50% - 50vw)
+  width: 100vw
+  margin: 0
+  z-index: 0
+
+.hero__canvas
+  position: absolute
+  inset: 0
+  // the reflective floor dissolves into the next room instead of ending on a hard edge
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%)
+  canvas
+    touch-action: pan-y
+
+.hero__static
+  position: absolute
+  left: calc(50% + min(21vw, 360px))
+  top: 50%
+  translate: -50% -50%
+  width: min(34vw, 400px)
+  height: auto
+
+.hero__label
+  position: absolute
+  right: max(16px, calc(50% - min(21vw, 360px) - 380px))
+  bottom: 14%
+  z-index: 2
+  transform: rotate(-1.2deg)
+
+.hero__scroll
+  position: absolute
+  left: 50%
+  bottom: 22px
+  translate: -50% 0
+  z-index: 2
+  display: grid
+  justify-items: center
+  gap: 10px
+  padding: 8px 12px
+  font-size: 0.8125rem
+  letter-spacing: 0.04em
+  color: $ink-quiet
+  text-decoration: none
+  transition: color 0.3s $ease-out
+  &:hover, &:focus-visible
+    color: $ink
+
+.hero__scroll-line
+  position: relative
+  width: 1px
+  height: 44px
+  overflow: hidden
+  background: rgba(244, 244, 246, 0.16)
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+    background: $light
+    transform: translateY(-100%)
+    animation: scroll-cue 2.4s $ease-out infinite
+
+@keyframes scroll-cue
+  60%, 100%
+    transform: translateY(100%)
+
+.hero__combo
+  position: absolute
+  left: calc(50% + min(21vw, 360px))
+  top: 16%
+  translate: -50% 0
+  font-family: $sans
+  font-weight: 700
+  font-size: clamp(1.5rem, 3vw, 2.25rem)
+  letter-spacing: 0.04em
+  font-style: italic
+  color: $light
+  text-shadow: 0 4px 24px rgba(78, 201, 209, 0.6)
+  pointer-events: none
+  animation: combo-pop 0.5s $ease-out both
+  &.is-ko
+    color: $reflect
+    font-size: clamp(3rem, 7vw, 5rem)
+    text-shadow: 0 6px 30px rgba(168, 85, 247, 0.7)
+
+@keyframes combo-pop
+  from
+    opacity: 0
+    scale: 1.6
+    filter: blur(6px)
+
+@media (max-width: $bp-md)
+  .hero
+    grid-template-columns: 1fr
+    align-items: end
+    padding-top: calc(104px + 46svh)
+    padding-bottom: 96px
+  .hero__copy
+    grid-column: 1 / -1
+  .hero__stage
+    bottom: auto
+    height: calc(72px + 54svh)
+    min-height: 420px
+  .hero__static, .hero__combo
+    left: 50%
+  .hero__static
+    width: min(60vw, 300px)
+    top: 58%
+  .hero__label
+    right: $gutter
+    bottom: 6%
+    max-width: 190px
+    font-size: 0.75rem
+    strong
+      font-size: 1.05rem
+  .hero__scroll
+    display: none
+
+@media (max-width: $bp-sm)
+  // on a phone the label would cover the sculpture; the scene speaks for itself
+  .hero .hero__label
+    display: none
+  .hero__name
+    font-size: clamp(3.1rem, 15vw, 4rem)
+  .hero__actions .btn
+    flex: 1 1 auto
+    justify-content: center

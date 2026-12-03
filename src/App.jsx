@@ -1,67 +1,73 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import './styles/globals.sass';
-import NavBar from './components/NavBar/NavBar';
-import Home from './components/Home/Home';
-import About from './components/About/About';
-import Skills from './components/Skills/Skills';
-import Projects from './components/Projects/Projects';
-import Footer from './components/Footer/Footer';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import NavBar from './components/NavBar/NavBar';
+import Hero from './components/Hero/Hero';
+import { About, Collection, Contact, Exhibition, Journey } from './components/Rooms/Rooms';
+import Footer from './components/Footer/Footer';
+import NotFound from './components/NotFound/NotFound';
+import Terminal from './components/Terminal/Terminal';
+import { CommandPalette, Flashlight, MatrixRain, Toast, useConsoleGreeting } from './components/Easter/Easter';
+import { GalleryProvider } from './lib/gallery';
+import './styles/globals.sass';
 
+// Old multi-page URLs land on the matching room.
+const LEGACY = { '/about': 'about', '/skills': 'collection', '/projects': 'exhibition' };
+const HOME = ['/', '/index.html'];
+const path = () => window.location.pathname.replace(/\/+$/, '') || '/';
 
-const PageTransition = ({ children }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -20 }}
-    transition={{ duration: 0.3 }}
-  >
-    {children}
-  </motion.div>
-);
+function Gallery() {
+  const { t } = useTranslation();
+  useConsoleGreeting();
 
-function AppContent() {
-  const { i18n } = useTranslation();
-  const [currentLanguage, setCurrentLanguage] = useState(i18n.language);
-  const location = useLocation();
-
-  const handleChangeLanguage = () => {
-    const newLanguage = currentLanguage === 'en' ? 'pt' : 'en';
-    i18n.changeLanguage(newLanguage);
-    setCurrentLanguage(newLanguage);
-  };
+  useEffect(() => {
+    const room = LEGACY[window.location.pathname];
+    const id = room || window.location.hash.slice(1);
+    if (room) history.replaceState(null, '', `/#${room}`);
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+  }, []);
 
   return (
-    <div id="App">
-      <NavBar handleChangeLanguage={handleChangeLanguage} currentLanguage={currentLanguage} />
-
-      <main className="content-container">
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<PageTransition><Home /></PageTransition>} />
-            <Route path="/about" element={<PageTransition><About /></PageTransition>} />
-            <Route path="/skills" element={<PageTransition><Skills /></PageTransition>} />
-            <Route path="/projects" element={<PageTransition><Projects /></PageTransition>} />
-          </Routes>
-        </AnimatePresence>
+    <>
+      <a className="skip-link" href="#main">
+        {t('nav.skip')}
+      </a>
+      <NavBar />
+      <main id="main">
+        <Hero />
+        <About />
+        <Journey />
+        <Collection />
+        <Exhibition />
+        <Contact />
       </main>
       <Footer />
-    </div>
+      <Flashlight />
+      <MatrixRain />
+      <CommandPalette />
+      <Terminal />
+      <Toast />
+    </>
   );
 }
 
-import ScrollToTop from './lib/ScrollToTop';
-
-function App() {
+function Lost() {
+  useConsoleGreeting();
   return (
-    <Router>
-      <ScrollToTop />
-      <AppContent />
-    </Router>
+    <>
+      <NotFound />
+      <MatrixRain />
+      <Terminal />
+      <Toast />
+    </>
   );
 }
 
-
-export default App;
+export default function App() {
+  const p = path();
+  const known = HOME.includes(p) || p in LEGACY;
+  return (
+    <GalleryProvider>
+      {known ? <Gallery /> : <Lost />}
+    </GalleryProvider>
+  );
+}

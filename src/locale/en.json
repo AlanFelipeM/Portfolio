@@ -1,37 +1,209 @@
 {
   "translation": {
-    "sobre": "About",
-    "habilidades": "Skills",
-    "habilidades_titulo": "My Stack",
-    "front_level_title": "Front-End Developer",
-    "front_level_desc": "80% ready for Mid-level",
-    "fullstack_level_title": "Full Stack",
-    "fullstack_level_desc": "Strong Junior / Mid-level in progress",
-    "cat_frontend": "Front-End",
-    "cat_backend": "Back-End",
-    "cat_tools": "Tools & DevOps",
-    "cat_database": "Databases",
-    "projetos": "Projects",
-    "contato": "Contact",
-    "apresentacao1": "Hello World, I am",
-    "apresentacao2": "Web/Software Developer",
-    "tituloSobre": "- About Me -",
-    "sobre1": "Hello,",
-    "sobre2": "My name is Alan, and I am a Full Stack Developer with a strong focus on Front-End development, specializing in building modern, scalable, and user-centered web applications. I have experience developing responsive and high-performance interfaces using React, Next.js, JavaScript, and TypeScript, while applying best practices in architecture, component-based design, SEO, and accessibility.",
-    "sobre3": "I develop complete web solutions, ranging from landing pages and dashboards to complex web applications, working with REST API integrations, user authentication, databases, and cloud services. My technical experience includes Java, C#, .NET, Node.js, SQL, MySQL, MongoDB, Supabase, and AWS.",
-    "sobre4": "I also work with process automation and system integrations using n8n, creating solutions that improve operational efficiency and reduce manual tasks. Experienced in Agile environments, cross-functional team collaboration, and delivering high-quality solutions that generate real business value for companies and users.",
-    "ditado": "Try once, twice, three times and if possible try the fourth, fifth and as many times as necessary. Just don't give up on the first attempts, persistence is the friend of conquest. If you want to get where most don't, do what most don't.",
-    "tituloProjetos": "- Projects -",
-    "projeto1": "Project inspired by SpaceX using HTML, Sass, and Bootstrap. HTML structures the content, Sass brings efficient and customized styling, and Bootstrap ensures a responsive and modern design. The site reflects SpaceX's innovation, with a clean and visually impactful interface.",
-    "tituloprojeto2": "Vexel Tech",
-    "projeto2": "Vexel Tech is a company specializing in the development of modern websites, landing pages, and digital solutions. Focused on high performance, conversion, and results, the project stands out for its clean design and optimized interfaces to provide the best user experience and boost businesses in the digital environment.",
-    "tituloprojeto3": "Rede Centro-Norte",
-    "projeto3": "Development of an academic and scientific portal for the UNICAMP Rede Centro-Norte Brasil. The website centralizes regional studies, territorial development research, and geospatial data. It features an interactive experience for users through an educational quiz about the region's geography and a hidden educational game as an easter egg, optimizing engagement for students and researchers.",
-    "tituloprojeto4": "AGB Campinas",
-    "projeto4": "Development of a complete institutional portal for the Association of Brazilian Geographers (AGB - Campinas Section). The project features a dynamic carousel in the hero section, an institutional preloader optimized for performance, a digital library with a publication archive, and integrated blogs. Developed with a focus on high performance, digital accessibility, professional design, and excellent SEO ranking.",
-    "botaoMais": "See more Projects",
-    "linkProjeto": "Project Link",
-    "tituloContato": "- Contact -",
-    "rodape": "Developed by Alan Felipe / All rights reserved © 2024"
+    "nav": {
+      "about": "About",
+      "journey": "Journey",
+      "collection": "Stack",
+      "exhibition": "Projects",
+      "contact": "Contact",
+      "lightsOff": "Turn the lights off",
+      "lightsOn": "Turn the lights on",
+      "language": "Switch to Portuguese",
+      "menu": "Open menu",
+      "closeMenu": "Close menu",
+      "skip": "Skip to content"
+    },
+    "hero": {
+      "hello": "Hello World, I am",
+      "role": "Full-Stack developer focused on Front-End, applied AI and automation.",
+      "cv": "Download CV",
+      "tour": "See projects",
+      "labelTitle": "Alan Felipe",
+      "labelArtist": "Full-Stack · AI · Automation",
+      "labelMedium": "São Roque, Brazil · remote",
+      "labelTechnique": "Hover and click the particles",
+      "sculptureHint": "Move your mouse to turn the light",
+      "sculptureAlt": "3D animation of cyan and purple particles reshaping into a neural network, the initials AF, a code symbol and a double helix",
+      "scroll": "Scroll to explore"
+    },
+    "about": {
+      "title": "About me",
+      "lead": "Hi! I'm Alan.",
+      "p1": "I'm a Full-Stack Developer with 3+ years of experience in React, Next.js and TypeScript. Today I specialise in applied AI and automation: I build customer-service agents in n8n and TypeScript that handle about 70% of conversations on their own.",
+      "p2": "I work end to end: architecture, ERP and API integrations, databases (PostgreSQL, Redis) and front-end, always focused on reliability, observability and business outcomes. I also have solid e-commerce experience with VTEX IO, Shopify and Nuvemshop.",
+      "p3": "I work in agile teams (Scrum and Kanban) and study Computer Engineering at Universidade Anhembi Morumbi. In my spare time I study Python, Machine Learning and PyTorch.",
+      "portraitTitle": "Alan Felipe",
+      "portraitMeta": "Full-Stack developer · São Roque, Brazil",
+      "factsTitle": "At a glance",
+      "factBase": "Based in",
+      "factBaseValue": "São Roque, Brazil · remote",
+      "factSince": "Experience",
+      "factSinceValue": "3+ years",
+      "factLanguages": "Languages",
+      "factLanguagesValue": "Native Portuguese, intermediate English",
+      "factFocus": "Focus",
+      "factFocusValue": "Front-End, applied AI, automation",
+      "quote": "Try once, twice, three times and, if you can, a fourth, a fifth and as many times as it takes. Just don't give up on the first attempts: persistence is the friend of achievement. If you want to get where most people don't, do what most people won't."
+    },
+    "journey": {
+      "title": "Journey",
+      "intro": "From freelancer to full-stack with AI. Where I have worked and what I am doing now.",
+      "now": "Current",
+      "items": [
+        {
+          "period": "Expected: Dec 2026",
+          "role": "Computer Engineering",
+          "org": "Universidade Anhembi Morumbi",
+          "text": "Degree in progress."
+        },
+        {
+          "period": "Jul 2026 – present",
+          "role": "Front-End Developer",
+          "org": "TEC4U",
+          "text": "High-conversion online stores on VTEX IO, Shopify and Nuvemshop with React, Next.js and TypeScript. Core Web Vitals about 30% better and components that speed up page delivery by 25%."
+        },
+        {
+          "period": "Dec 2025 – present",
+          "role": "Full-Stack and AI Automation Developer",
+          "org": "Centrus AI",
+          "text": "AI customer-service agents in n8n and TypeScript that automate about 70% of conversations. Decoupled services with Redis, ERP integrations (Linx, Vetor, Trier) and observability on PostgreSQL."
+        },
+        {
+          "period": "Nov 2024 – Dec 2025",
+          "role": "Software Development Intern",
+          "org": "GFT Technologies",
+          "text": "Process automation (BPM) on the Pega platform, cutting flow handling time by about 20%. SOAP and REST integrations in Java and SQL, front-end in React."
+        },
+        {
+          "period": "Jan 2023 – Nov 2024",
+          "role": "Front-End Developer",
+          "org": "Freelance (contractor)",
+          "text": "15+ web projects for clients, from landing pages to dashboards and full applications, with React, Next.js and TypeScript. Lighthouse performance scores of 90+."
+        }
+      ],
+      "future": "In progress"
+    },
+    "collection": {
+      "title": "Stack",
+      "intro": "{{count}} tools I use every day, in six areas. Pick one to highlight it on the sphere.",
+      "front": "Front-End",
+      "back": "Back-End",
+      "ai": "AI and automation",
+      "data": "Data",
+      "commerce": "E-commerce",
+      "tools": "Testing, CI/CD and cloud",
+      "items": {
+        "Agentes de IA": "AI agents",
+        "Engenharia de prompt": "Prompt engineering",
+        "APIs de WhatsApp": "WhatsApp APIs",
+        "Integração com ERPs": "ERP integrations"
+      },
+      "hint": "Drag to rotate · pick an area"
+    },
+    "exhibition": {
+      "title": "Projects",
+      "intro": "Real projects, live. Hover to bring each one into the light.",
+      "technique": "Stack",
+      "type": "Type",
+      "visit": "Visit project",
+      "code": "View code",
+      "watch": "Watch demo",
+      "more": "See more on GitHub",
+      "works": [
+        {
+          "title": "Vexel Tech",
+          "type": "Company website",
+          "text": "Website for Vexel Tech, a studio building modern websites, landing pages and digital products. Built for performance, conversion and clean interfaces."
+        },
+        {
+          "title": "Rede Centro-Norte Brasil",
+          "type": "Academic portal · UNICAMP",
+          "text": "Scientific portal gathering regional studies, territorial development research and geospatial data, with an educational quiz about the region and a hidden game as an easter egg."
+        },
+        {
+          "title": "AGB Campinas",
+          "type": "Institutional portal",
+          "text": "Portal for the Brazilian Geographers' Association, Campinas Section: dynamic carousel, digital library of publications and integrated blogs, built for performance, accessibility and SEO."
+        },
+        {
+          "title": "AlanX",
+          "type": "Personal project",
+          "text": "SpaceX-inspired website built with HTML, Sass and Bootstrap: a clean, responsive, high-impact interface."
+        }
+      ],
+      "videoTitle": "AlanX in action",
+      "close": "Close",
+      "videoFallback": "Your browser can't play this video.",
+      "no": "Project {{n}}"
+    },
+    "contact": {
+      "title": "Contact",
+      "lead": "Let's talk?",
+      "text": "I'm open to new opportunities and to freelance front-end, AI and automation projects. Reach me by e-mail or LinkedIn.",
+      "email": "E-mail",
+      "copy": "Copy e-mail",
+      "copied": "E-mail copied",
+      "write": "Write an e-mail",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "cv": "Résumé (PDF)",
+      "hi": "Hi!"
+    },
+    "footer": {
+      "line": "Designed and built by Alan Felipe.",
+      "hint": "Tip: there are hidden things around here. Try Ctrl + K."
+    },
+    "palette": {
+      "placeholder": "Where do you want to go?",
+      "empty": "Nothing found. Try \"projects\" or \"cv\".",
+      "go": "Go to",
+      "label": "Command palette",
+      "hint": "↑↓ navigate · Enter open · Esc close",
+      "terminal": "Open terminal"
+    },
+    "eggs": {
+      "lightsOff": "Lights off. Use the flashlight. (Esc to turn them on)",
+      "lightsOn": "Lights on.",
+      "combo": "COMBO x{{count}}",
+      "ko": "K.O.! You found a secret. Now all that's left is hiring me.",
+      "konami": "Here comes a new challenger! Arcade mode on.",
+      "konamiOff": "Arcade mode off.",
+      "goal": "GOOOOOAL! ⚽",
+      "fight": "Round 1… Fight! 🥊",
+      "game": "Player 2 has entered the game. 🎮",
+      "coffee": "Coffee: the official fuel of this site. ☕",
+      "matrix": "Wake up, Neo… 🐇",
+      "devOn": "Dev mode on: now you can see every box.",
+      "devOff": "Dev mode off.",
+      "devCount": "{{count}} more clicks…",
+      "terminal": "Access granted. >_"
+    },
+    "notFound": {
+      "code": "404",
+      "title": "This page went offline",
+      "text": "The link may be wrong or the page has moved. The particles are still here, feel free to play with them.",
+      "home": "Back to home",
+      "projects": "See projects"
+    },
+    "term": {
+      "label": "Terminal",
+      "welcome": "alan@portfolio — terminal v1.0\nType help to see the commands. Tab completes, ↑ repeats, Esc closes.",
+      "help": "Commands:\n  about        who I am\n  projects     list the projects  (open 1 opens the first)\n  stack        tech by area\n  contact      e-mail, LinkedIn and GitHub\n  email        copy my e-mail\n  cv           download my resume\n  goto <room>  scroll to about, journey, stack, projects, contact\n  ls · cat · date · echo · clear · exit\n\nThere is more hidden. Try sudo hire.",
+      "whoami": "Alan Felipe — Full-Stack developer focused on Front-End, applied AI and automation.\nSão Roque, Brazil · remote.\nReact, Next.js, TypeScript, Node, Java, C# and AI agents with n8n.",
+      "openHint": "\nType open <number> to visit.",
+      "openUsage": "Usage: open <1-{{max}}>",
+      "opening": "Opening {{name}}…",
+      "contactHint": "\nType email to copy it, or sudo hire.",
+      "cv": "Downloading resume…",
+      "copied": "Copied: {{email}}",
+      "gotoUsage": "Usage: goto about | journey | stack | projects | contact | top",
+      "going": "Going…",
+      "noFile": "cat: {{file}}: no such file. Try ls.",
+      "sudo": "Permission denied. This incident will be reported. (try sudo hire)",
+      "hire": "Great call. Opening your e-mail…",
+      "rm": "Nice try. This portfolio has backups. 😄",
+      "unknown": "command not found: {{cmd}}. Type help.",
+      "secret": "Secret unlocked…"
+    }
   }
 }

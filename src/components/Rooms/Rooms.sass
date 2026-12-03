@@ -1,0 +1,756 @@
+@use '../../styles/variables' as *
+
+// ---------- About ----------
+.about__grid
+  display: grid
+  grid-template-columns: repeat(12, 1fr)
+  column-gap: $col-gap
+  row-gap: 56px
+
+.about__text
+  grid-column: 1 / span 7
+  display: grid
+  align-content: start
+  gap: 20px
+  max-width: 64ch
+  color: $ink-muted
+
+.about__lead
+  font-family: $serif
+  font-size: clamp(1.75rem, 3vw, 2.5rem)
+  line-height: 1.15
+  color: $ink
+  margin-bottom: 12px
+  text-wrap: balance
+
+.about__quote
+  position: relative
+  margin-top: 20px
+  padding: 4px 0 4px 28px
+  border-left: 2px solid $light
+  p
+    font-family: $serif
+    font-style: italic
+    font-size: clamp(1.125rem, 1.5vw, 1.3rem)
+    line-height: 1.5
+    color: $ink
+    text-wrap: pretty
+
+.about__side
+  grid-column: 9 / span 4
+  display: grid
+  gap: 48px
+  align-content: start
+
+.portrait
+  position: relative
+  margin: 0
+  .museum-label
+    position: absolute
+    left: -28px
+    bottom: -22px
+    transform: rotate(1deg)
+
+.portrait__frame
+  aspect-ratio: 4 / 5
+  display: grid
+  place-items: center
+  padding: 13%
+  background: $plinth
+  border: 1px solid $hairline-strong
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), inset 0 0 0 10px $wall-raised
+  // the wall lamp above the frame
+  background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(78, 201, 209, 0.16), transparent 75%)
+  img
+    width: 100%
+    height: auto
+    border-radius: 50%
+    box-shadow: 0 0 0 1px $hairline-strong
+
+.facts__title
+  font-family: $serif
+  font-weight: 400
+  font-size: 1.5rem
+  margin-bottom: 12px
+
+.facts dl
+  div
+    display: grid
+    grid-template-columns: 11ch 1fr
+    gap: 16px
+    padding: 12px 0
+    border-top: 1px solid $hairline
+    font-size: 0.9375rem
+  dt
+    color: $ink-quiet
+  dd
+    color: $ink
+
+@media (max-width: $bp-md)
+  .about__text, .about__side
+    grid-column: 1 / -1
+  .about__side
+    grid-template-columns: minmax(0, 300px) 1fr
+    gap: 40px
+    align-items: end
+  .portrait .museum-label
+    left: 12px
+@media (max-width: $bp-sm)
+  .about__side
+    grid-template-columns: 1fr
+
+// ---------- Journey (timeline) ----------
+.timeline
+  --fill: 0
+  --gap: clamp(20px, 3vw, 48px)
+  --col: 25%
+  position: relative
+  list-style: none
+  display: grid
+  // the rail: a hairline, with a cyan fill that grows as you scroll
+  &::before, &::after
+    content: ""
+    position: absolute
+    top: 10px
+    bottom: 10px
+    left: calc(var(--col) + var(--gap) + 7px)
+    width: 1px
+  &::before
+    background: $hairline-strong
+  &::after
+    background: linear-gradient($light, rgba(78, 201, 209, 0.6))
+    box-shadow: 0 0 12px rgba(78, 201, 209, 0.6)
+    transform-origin: top
+    transform: scaleY(var(--fill))
+
+.step
+  position: relative
+  display: grid
+  grid-template-columns: var(--col) 15px minmax(0, 1fr)
+  column-gap: var(--gap)
+  padding: 36px 0
+  border-bottom: 1px solid $hairline
+  &:first-child
+    padding-top: 4px
+  &:last-child
+    border-bottom: 0
+
+.step__period
+  display: flex
+  flex-direction: column
+  align-items: flex-start
+  gap: 10px
+  padding-top: 2px
+  font-size: 0.9375rem
+  font-variant-numeric: tabular-nums
+  color: $ink-quiet
+
+.step__now
+  padding: 2px 10px
+  border-radius: 999px
+  background: $light
+  color: $label-ink
+  font-size: 0.75rem
+  font-weight: 600
+  &--future
+    background: transparent
+    color: $reflect
+    box-shadow: inset 0 0 0 1px $reflect
+
+.step__dot
+  position: relative
+  z-index: 1
+  width: 15px
+  height: 15px
+  margin-top: 6px
+  border-radius: 50%
+  background: $wall
+  border: 1px solid rgba(244, 244, 246, 0.4)
+
+.step__role
+  font-family: $serif
+  font-weight: 400
+  font-size: clamp(1.5rem, 2.2vw, 2rem)
+  line-height: 1.1
+  text-wrap: balance
+
+.step__org
+  margin-top: 6px
+  font-weight: 600
+  color: $ink
+
+.step__text
+  margin-top: 14px
+  max-width: 62ch
+  color: $ink-muted
+
+.step__tags
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin-top: 18px
+  list-style: none
+  li
+    padding: 4px 10px
+    border: 1px solid $hairline-strong
+    font-size: 0.8125rem
+    color: $ink-muted
+
+.step.is-current
+  .step__dot
+    background: $light
+    border-color: $light
+    box-shadow: 0 0 0 6px rgba(78, 201, 209, 0.18), 0 6px 22px rgba(78, 201, 209, 0.6)
+  .step__tags li
+    border-color: rgba(78, 201, 209, 0.4)
+    color: $ink
+
+.step.is-future
+  .step__dot
+    border-style: dashed
+    border-color: $reflect
+  .step__role
+    color: $ink-muted
+
+@media (max-width: 1100px)
+  .timeline
+    --col: 22%
+  .step
+    grid-template-columns: var(--col) 15px minmax(0, 1fr)
+
+@media (max-width: $bp-md)
+  .timeline::before, .timeline::after
+    left: 7px
+  .step
+    grid-template-columns: 15px minmax(0, 1fr)
+    column-gap: 22px
+    padding: 28px 0
+  .step__period
+    grid-column: 2
+    grid-row: 1
+    flex-direction: row
+    flex-wrap: wrap
+    align-items: center
+    margin-bottom: 10px
+  .step__dot
+    grid-column: 1
+    grid-row: 1
+    margin-top: 4px
+  .step__body
+    grid-column: 2
+
+// ---------- Collection (shelves + the installation) ----------
+.collection__body
+  display: grid
+  grid-template-columns: repeat(12, minmax(0, 1fr))
+  column-gap: $col-gap
+  align-items: center
+  &.is-flat .shelves
+    grid-column: 1 / span 7
+
+.shelves
+  grid-column: 1 / span 5
+  list-style: none
+  border-top: 1px solid $hairline-strong
+
+.shelf
+  border-bottom: 1px solid $hairline-strong
+
+.shelf__head
+  display: grid
+  grid-template-columns: 14px 1fr auto
+  align-items: center
+  gap: 14px
+  width: 100%
+  min-height: 68px
+  padding: 0 4px 0 0
+  background: none
+  border: 0
+  color: $ink-muted
+  text-align: left
+  cursor: var(--cursor-hand)
+  transition: color 0.3s $ease-out
+  &:hover, &:focus-visible
+    color: $ink
+  .is-open &
+    color: $ink
+
+.shelf__dot
+  width: 8px
+  height: 8px
+  border-radius: 50%
+  border: 1px solid rgba(244, 244, 246, 0.35)
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s
+  .is-open &
+    background: $light
+    border-color: $light
+    box-shadow: 0 0 0 5px rgba(78, 201, 209, 0.16), 0 0 16px rgba(78, 201, 209, 0.7)
+
+.shelf__name
+  font-family: $serif
+  font-size: clamp(1.375rem, 2vw, 1.75rem)
+  line-height: 1.1
+
+.shelf__count
+  font-size: 0.8125rem
+  font-variant-numeric: tabular-nums
+  color: $ink-quiet
+
+// accordion via grid rows, so the height animates without measuring
+.shelf__panel
+  display: grid
+  grid-template-rows: 0fr
+  transition: grid-template-rows 0.5s $ease-out
+  > *
+    overflow: hidden
+  .is-open &
+    grid-template-rows: 1fr
+
+.shelf__items
+  display: grid
+  gap: 12px
+  list-style: none
+  padding: 4px 4px 0 28px
+  .is-open &
+    padding-bottom: 26px
+  li
+    display: grid
+    grid-template-columns: minmax(0, 11rem) 1fr 3ch
+    align-items: center
+    gap: 14px
+    font-size: 0.9375rem
+    color: $ink
+
+.shelf__item-name
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
+
+// the bar fills to the level when its area opens, one row after another
+.shelf__bar
+  position: relative
+  height: 2px
+  background: $hairline
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+    background: $light
+    box-shadow: 0 0 10px rgba(78, 201, 209, 0.6)
+    transform-origin: left
+    transform: scaleX(0)
+    transition: transform 0.9s $ease-out calc(0.15s + var(--i) * 0.05s)
+  .is-open &::after
+    transform: scaleX(var(--level))
+
+.shelf__pct
+  text-align: right
+  font-size: 0.8125rem
+  font-variant-numeric: tabular-nums
+  color: $ink-quiet
+
+.collection__stage
+  grid-column: 6 / span 7
+  position: relative
+  height: clamp(460px, 48vw, 640px)
+  margin-right: calc(-1 * #{$gutter} / 2)
+
+.tech-sphere
+  position: absolute
+  inset: 0
+  cursor: grab
+  touch-action: pan-y
+  &:active
+    cursor: grabbing
+
+.collection__hint
+  position: absolute
+  left: 50%
+  bottom: 0
+  translate: -50% 0
+  font-size: 0.8125rem
+  color: $ink-quiet
+  white-space: nowrap
+  pointer-events: none
+
+@media (max-width: $bp-md)
+  .collection__body
+    grid-template-columns: 1fr
+    row-gap: 24px
+  .shelves, .collection__body.is-flat .shelves
+    grid-column: 1
+  .collection__stage
+    grid-column: 1
+    order: -1
+    height: 380px
+    margin: 0
+
+// ---------- Projects (sticky showcase) ----------
+.projects
+  display: grid
+  gap: clamp(64px, 8vw, 120px)
+
+.project
+  display: grid
+  grid-template-columns: repeat(12, minmax(0, 1fr))
+  column-gap: $col-gap
+  align-items: start
+  min-height: 74vh
+
+// the copy rides along while its window scrolls past
+.project__info
+  grid-column: 1 / span 5
+  position: sticky
+  top: 22vh
+  padding-right: clamp(0px, 2vw, 32px)
+
+.project__ghost
+  position: absolute
+  top: -0.42em
+  left: -0.06em
+  z-index: -1
+  font-family: $serif
+  font-size: clamp(8rem, 14vw, 13rem)
+  line-height: 1
+  color: transparent
+  -webkit-text-stroke: 1px rgba(78, 201, 209, 0.16)
+  pointer-events: none
+  user-select: none
+
+.project__count
+  font-size: 0.875rem
+  font-variant-numeric: tabular-nums
+  color: $ink-quiet
+  strong
+    color: $light
+    font-weight: 600
+
+.project__title
+  margin-top: 16px
+  font-family: $serif
+  font-weight: 400
+  font-size: clamp(2.5rem, 4.4vw, 4rem)
+  line-height: 0.98
+  letter-spacing: -0.015em
+  text-wrap: balance
+
+.project__type
+  margin-top: 14px
+  font-weight: 600
+  color: $ink
+
+.project__text
+  margin-top: 16px
+  max-width: 46ch
+  color: $ink-muted
+
+.project__stack
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin-top: 22px
+  list-style: none
+  li
+    padding: 5px 12px
+    border: 1px solid rgba(78, 201, 209, 0.35)
+    background: rgba(78, 201, 209, 0.05)
+    font-size: 0.8125rem
+    color: $ink
+
+.project__links
+  display: flex
+  flex-wrap: wrap
+  gap: 12px
+  margin-top: 30px
+
+// ---------- Browser window ----------
+.browser
+  --p: 1
+  --rx: 0deg
+  --ry: 0deg
+  --mx: 50%
+  --my: 30%
+  grid-column: 6 / span 7
+  position: relative
+  display: block
+  margin-top: 4vh
+  overflow: hidden
+  border: 1px solid rgba(244, 244, 246, 0.16)
+  border-radius: 12px
+  background: $wall-raised
+  color: inherit
+  text-decoration: none
+  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.4)
+  // opens like a laptop lid on the way in, then leans toward the cursor
+  transform-origin: 50% 100%
+  transform: perspective(1600px) translateY(calc((1 - var(--p)) * 70px)) rotateX(calc(var(--rx) + (1 - var(--p)) * 28deg)) rotateY(var(--ry)) scale(calc(0.92 + var(--p) * 0.08))
+  opacity: calc(0.3 + var(--p) * 0.7)
+  transition: box-shadow 0.5s $ease-out, border-color 0.5s $ease-out
+  &.is-tilting
+    transition: transform 0.12s linear, box-shadow 0.5s $ease-out, border-color 0.5s $ease-out
+  // the cursor's own light across the glass
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+    background: radial-gradient(circle 40% at var(--mx) var(--my), rgba(78, 201, 209, 0.16), transparent 70%)
+    opacity: 0
+    mix-blend-mode: screen
+    transition: opacity 0.5s $ease-out
+    pointer-events: none
+  &:hover, &:focus-visible
+    border-color: rgba(78, 201, 209, 0.55)
+    box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.95), 0 0 60px -10px rgba(78, 201, 209, 0.35)
+    &::after
+      opacity: 1
+    img
+      scale: 1.025
+    .browser__go
+      color: $light
+      translate: 2px -2px
+
+.browser__bar
+  display: grid
+  grid-template-columns: auto 1fr auto
+  align-items: center
+  gap: 16px
+  height: 40px
+  padding: 0 14px
+  background: #0d0d22
+  border-bottom: 1px solid rgba(244, 244, 246, 0.08)
+
+.browser__dots
+  display: flex
+  gap: 7px
+  i
+    width: 10px
+    height: 10px
+    border-radius: 50%
+    background: rgba(244, 244, 246, 0.18)
+    &:first-child
+      background: rgba(78, 201, 209, 0.75)
+
+.browser__url
+  justify-self: center
+  max-width: 100%
+  overflow: hidden
+  padding: 4px 16px
+  border-radius: 999px
+  background: rgba(244, 244, 246, 0.06)
+  font-size: 0.78rem
+  color: $ink-muted
+  text-overflow: ellipsis
+  white-space: nowrap
+
+.browser__go
+  color: $ink-quiet
+  transition: color 0.3s, translate 0.3s $ease-out
+
+.browser__screen
+  display: block
+  overflow: hidden
+  img
+    width: 100%
+    aspect-ratio: 16 / 9
+    object-fit: cover
+    object-position: left top
+    transition: scale 0.8s $ease-out
+
+.exhibition__more
+  display: flex
+  justify-content: center
+  margin-top: clamp(80px, 10vw, 128px)
+
+@media (max-width: $bp-md)
+  .project
+    min-height: 0
+    row-gap: 28px
+  .project__info, .browser
+    grid-column: 1 / -1
+  .project__info
+    position: relative
+    top: auto
+    order: 2
+    padding-right: 0
+  .browser
+    order: 1
+    margin-top: 0
+  .project__ghost
+    font-size: 7rem
+
+@media (prefers-reduced-motion: reduce)
+  .browser
+    transform: none
+    opacity: 1
+
+// ---------- Video dialog ----------
+.video-dialog
+  width: min(1100px, 92vw)
+  margin: auto
+  padding: 0
+  border: 1px solid $hairline-strong
+  background: $wall-deep
+  color: $ink
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8)
+  &::backdrop
+    background: rgba(2, 2, 9, 0.85)
+  &[open]
+    animation: dialog-in 0.4s $ease-out
+  video
+    width: 100%
+    background: #000
+
+@keyframes dialog-in
+  from
+    opacity: 0
+    translate: 0 16px
+
+.video-dialog__bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  padding: 12px 12px 12px 20px
+  strong
+    font-family: $serif
+    font-weight: 400
+    font-size: 1.375rem
+
+.video-dialog__close
+  display: grid
+  place-items: center
+  width: 40px
+  height: 40px
+  border-radius: 50%
+  svg
+    width: 20px
+    height: 20px
+  &:hover
+    background: $light-soft
+    color: $light
+
+// ---------- Contact (guest book) ----------
+.contact
+  padding-bottom: clamp(96px, 12vw, 160px)
+
+.contact__grid
+  display: grid
+  grid-template-columns: repeat(12, 1fr)
+  column-gap: $col-gap
+  row-gap: 48px
+  align-items: start
+
+.contact__intro
+  grid-column: 1 / span 5
+
+.contact__title
+  font-size: clamp(3rem, 7vw, 6rem)
+
+.contact__lead
+  margin-top: 24px
+  font-family: $serif
+  font-style: italic
+  font-size: clamp(1.5rem, 2.4vw, 2rem)
+  line-height: 1.2
+  color: $light
+
+.contact__text
+  margin-top: 16px
+  color: $ink-muted
+  max-width: 40ch
+
+.contact__cloud
+  position: relative
+  height: clamp(240px, 24vw, 320px)
+  margin-top: 24px
+  margin-left: -24px
+  cursor: crosshair
+  canvas
+    touch-action: pan-y
+
+.ledger
+  grid-column: 7 / span 6
+  list-style: none
+  border-top: 1px solid $hairline-strong
+
+.ledger__row
+  position: relative
+  display: grid
+  grid-template-columns: 11rem 1fr 44px
+  align-items: center
+  gap: 16px
+  min-height: 76px
+  border-bottom: 1px solid $hairline-strong
+  transition: background-color 0.3s $ease-out
+  &:hover
+    background: linear-gradient(90deg, rgba(78, 201, 209, 0.07), transparent 80%)
+
+.ledger__key
+  display: flex
+  align-items: center
+  gap: 12px
+  font-size: 0.9375rem
+  color: $ink-quiet
+  svg
+    width: 18px
+    height: 18px
+    color: $light
+
+.ledger__value
+  font-family: $serif
+  font-size: clamp(1.25rem, 2vw, 1.625rem)
+  line-height: 1.2
+  text-decoration: none
+  overflow-wrap: anywhere
+  &::after
+    content: ""
+    position: absolute
+    inset: 0
+  &:hover
+    color: $light
+
+.ledger__row--email .ledger__value
+  font-family: $sans
+  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem)
+  font-weight: 500
+  &::after
+    right: 56px
+
+.ledger__action
+  position: relative
+  z-index: 1
+  display: grid
+  place-items: center
+  width: 44px
+  height: 44px
+  border-radius: 50%
+  color: $ink-muted
+  svg
+    width: 18px
+    height: 18px
+  &:hover
+    color: $light
+    background: $light-soft
+
+.ledger__arrow
+  justify-self: center
+  width: 20px
+  height: 20px
+  color: $ink-quiet
+  transition: transform 0.3s $ease-out, color 0.2s
+.ledger__row:hover .ledger__arrow
+  color: $light
+  transform: translate(2px, -2px)
+
+@media (max-width: $bp-md)
+  .contact__intro, .ledger
+    grid-column: 1 / -1
+@media (max-width: $bp-sm)
+  .ledger__row
+    grid-template-columns: 1fr 44px
+    row-gap: 4px
+    padding: 14px 0
+  .ledger__key
+    grid-column: 1 / -1
+  .ledger__arrow
+    grid-column: 2
+    grid-row: 2

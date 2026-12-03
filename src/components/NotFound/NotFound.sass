@@ -1,0 +1,86 @@
+@use '../../styles/variables' as *
+
+.lost
+  position: relative
+  min-height: 100svh
+  display: grid
+  grid-template-rows: auto 1fr auto
+  padding: 0 $gutter clamp(40px, 8vh, 80px)
+  overflow: hidden
+  background: radial-gradient(ellipse 60% 50% at 50% 38%, rgba(78, 201, 209, 0.08), transparent 70%), $wall
+
+.lost__top
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 22px 0
+  position: relative
+  z-index: 2
+
+.lost__brand
+  font: 400 1.5rem $serif
+  color: $ink
+  text-decoration: none
+  letter-spacing: -0.01em
+
+.lost__lang
+  padding: 6px 14px
+  border: 1px solid $hairline-strong
+  border-radius: 999px
+  background: none
+  color: $ink-muted
+  font: 600 0.78rem $sans
+  cursor: var(--cursor-hand)
+  &:hover, &:focus-visible
+    color: $light
+    border-color: $light
+
+.lost__cloud
+  position: relative
+  min-height: 300px
+  canvas
+    position: absolute !important
+    inset: 0
+
+.lost__fallback
+  display: grid
+  place-items: center
+  height: 100%
+  font: 400 clamp(6rem, 22vw, 14rem) $serif
+  color: transparent
+  -webkit-text-stroke: 1px rgba(78, 201, 209, 0.5)
+
+.lost__copy
+  position: relative
+  z-index: 2
+  max-width: 560px
+  margin: 0 auto
+  text-align: center
+
+.lost__code
+  margin: 0 0 14px
+  font: 500 0.8rem $sans
+  letter-spacing: 0.08em
+  color: $ink-quiet
+  word-break: break-all
+  span
+    color: $light
+    font-weight: 700
+
+.lost__title
+  margin: 0 0 14px
+  font: 400 clamp(2rem, 5vw, 3.2rem)/1.05 $serif
+  letter-spacing: -0.02em
+  color: $ink
+
+.lost__text
+  margin: 0 auto 30px
+  max-width: 44ch
+  color: $ink-muted
+  line-height: 1.65
+
+.lost__actions
+  display: flex
+  flex-wrap: wrap
+  justify-content: center
+  gap: 12px

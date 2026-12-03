@@ -1,68 +1,117 @@
-import Container from 'react-bootstrap/Container';
-import Nav from 'react-bootstrap/Nav';
-import Navbar from 'react-bootstrap/Navbar';
-import Offcanvas from 'react-bootstrap/Offcanvas';
-import { NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import brasil from '/src/img/icon-br.png'
-import eua from '/src/img/icon-eua.png'
-import '../NavBar/NavBar.sass';
+import { TbBulb, TbBulbOff, TbCommand, TbMenu2, TbX } from 'react-icons/tb';
+import { ROOMS } from '../../data/content';
+import { scrollToRoom, useGallery } from '../../lib/gallery';
+import './NavBar.sass';
 
-export default function NavBar({ handleChangeLanguage, currentLanguage }) {
-  const { t } = useTranslation();
+export default function NavBar() {
+  const { t, i18n } = useTranslation();
+  const { lightsOff, toggleLights, setPaletteOpen } = useGallery();
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState(null);
+  const [open, setOpen] = useState(false);
+
+  // active room = the last one whose top has passed 40% of the viewport
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 24);
+      const line = window.innerHeight * 0.4;
+      let current = null;
+      for (const id of ROOMS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const go = (id) => (e) => {
+    e.preventDefault();
+    setOpen(false);
+    scrollToRoom(id);
+  };
+
+  const otherLang = i18n.language === 'pt' ? 'en' : 'pt';
+
   return (
-    <>
-      {['md'].map((expand) => (
-        <Navbar sticky="top" key={expand} expand={expand} className="Navbar" data-bs-theme="dark">
-          <Container>
-            <Navbar.Brand as={NavLink} to="/" className="logo">/*Alan Dev*/</Navbar.Brand>
-            <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-${expand}`}>
-              <span className='navbar-toggler-icon'>
-                <span></span>
-              </span>
-            </Navbar.Toggle>
-            <Navbar.Offcanvas
-              className="offcanvas"
-              id={`offcanvasNavbar-expand-${expand}`}
-              aria-labelledby={`offcanvasNavbarLabel-expand-${expand}`}
-              placement="end"
-            >
-              <Offcanvas.Header closeButton>
-                <Offcanvas.Title className="logo2" id={`offcanvasNavbarLabel-expand-${expand}`}>
-                  /*Alan Dev*/
-                </Offcanvas.Title>
-              </Offcanvas.Header>
-              <Offcanvas.Body>
-                <Nav className="justify-content-end flex-grow-1 pe-3">
-                  <Nav.Link as={NavLink} to="/" className="navlink" end>Home</Nav.Link>
-                  <Nav.Link as={NavLink} to="/about" className="navlink">{t('sobre')}</Nav.Link>
-                  <Nav.Link as={NavLink} to="/skills" className="navlink">{t('habilidades')}</Nav.Link>
-                  <Nav.Link as={NavLink} to="/projects" className="navlink">{t('projetos')}</Nav.Link>
+    <nav className={`nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`} aria-label="Principal">
+      <div className="nav__inner">
+        <a className="nav__brand" href="#top" onClick={go('top')}>
+          Alan Felipe
+        </a>
 
-                  <div
-                    className={`language-toggle ${currentLanguage === 'en' ? 'on' : 'off'}`}
-                    onClick={handleChangeLanguage}
-                  >
-                    <img
-                      src={brasil}
-                      alt="Portuguese"
-                      className={`flag brazil ${currentLanguage === 'pt' ? 'active' : ''}`}
-                    />
-                    <img
-                      src={eua}
-                      alt="English"
-                      className={`flag usa ${currentLanguage === 'en' ? 'active' : ''}`}
-                    />
-                    <div className="toggle-switch"></div>
-                  </div>
+        <ul className="nav__rooms" id="nav-rooms">
+          {ROOMS.map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={go(id)} aria-current={active === id ? 'location' : undefined}>
+                {t(`nav.${id}`)}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-
-                </Nav>
-              </Offcanvas.Body>
-            </Navbar.Offcanvas>
-          </Container>
-        </Navbar>
-      ))}
-    </>
+        <div className="nav__tools">
+          <button
+            type="button"
+            className="nav__icon nav__palette"
+            onClick={() => setPaletteOpen(true)}
+            aria-label={t('palette.label')}
+            title="Ctrl + K"
+          >
+            <TbCommand aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`nav__icon${lightsOff ? ' is-off' : ''}`}
+            onClick={toggleLights}
+            aria-pressed={lightsOff}
+            aria-label={lightsOff ? t('nav.lightsOn') : t('nav.lightsOff')}
+            title={lightsOff ? t('nav.lightsOn') : t('nav.lightsOff')}
+          >
+            {lightsOff ? <TbBulbOff aria-hidden="true" /> : <TbBulb aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            className="nav__lang"
+            onClick={() => i18n.changeLanguage(otherLang)}
+            aria-label={t('nav.language')}
+          >
+            <span className={i18n.language === 'pt' ? 'is-on' : ''}>PT</span>
+            <span className={i18n.language === 'en' ? 'is-on' : ''}>EN</span>
+          </button>
+          <button
+            type="button"
+            className="nav__icon nav__menu"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="nav-rooms"
+            aria-label={open ? t('nav.closeMenu') : t('nav.menu')}
+          >
+            {open ? <TbX aria-hidden="true" /> : <TbMenu2 aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+    </nav>
   );
 }
